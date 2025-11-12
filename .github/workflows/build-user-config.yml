@@ -165,6 +165,15 @@ jobs:
         with:
           name: artifact-${{ env.artifact_name }}
           path: ${{ env.build_dir }}/artifacts
+      - name: Upload Zephyr DTB and devicetree headers
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zephyr-dtb
+          path: |
+            build/zephyr/zephyr.dtb
+            build/zephyr/include/generated/devicetree_unfixed.h
+            build/zephyr/include/generated/devicetree.h
 
   merge:
     runs-on: ubuntu-latest
